@@ -1,0 +1,14 @@
+# Multi-label review of the old animal clips (negatives): data/annotation/review_animals.csv, from scripts/review_playlists.py.
+# Answers save to the output file as you go (both review playlists share it).
+project_name: Review old animal clips (negatives)
+config: annotator_config/config/review.yaml
+data:
+  source_type: path
+  value: data/annotation/review_animals.csv
+  index_column: id
+audio:
+  source_type: column
+  value: path
+output:
+  path: data/annotation/review_labels.csv
+  index_column: id

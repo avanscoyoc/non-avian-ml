@@ -1,0 +1,11 @@
+class,model,n_epochs,batch_size,test_size_per_class,low_sample,training_size,random_seed,test_auc
+human_vocal,birdnet3,20,32,49,False,60,1,0.8575593502707205
+human_vocal,birdnet3,20,32,49,False,60,2,0.8225739275301956
+human_vocal,birdnet3,20,32,49,False,60,3,0.8354852144939608
+human_vocal,birdnet3,20,32,49,False,60,4,0.802582257392753
+human_vocal,birdnet3,20,32,49,False,60,5,0.8313202832153269
+human_vocal,birdnet3,20,32,49,False,60,6,0.8092461474385673
+human_vocal,birdnet3,20,32,49,False,60,7,0.8729695960016659
+human_vocal,birdnet3,20,32,49,False,60,8,0.7675968346522283
+human_vocal,birdnet3,20,32,49,False,60,9,0.8204914618908787
+human_vocal,birdnet3,20,32,49,False,60,10,0.7905039566847147

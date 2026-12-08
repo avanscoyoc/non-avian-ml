@@ -1,0 +1,1 @@
+{"classes": ["device_static", "generator", "traffic", "engine", "power_tools", "human_vocal", "airplane", "gun", "wind", "water"], "test_n": [56, 52, 97, 63, 60, 59, 52, 19, 51, 54], "group_n": [15, 31, 6], "train_n": [160, 82, 386, 65, 129, 122, 276, 20, 316, 184], "low_sample": ["gun"], "n_test_clips": 460, "n_train_clips": 1571}

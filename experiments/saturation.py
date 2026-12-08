@@ -170,8 +170,9 @@ RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987
 VMIN, VMAX = 0.5, 1.0
 
 
-def plot_curves(df, classes, path, label_map, suptitle=None):
-    """Test AUC against N per class (one panel each), mean and 95% CI band per model, zero-shot as open markers."""
+def plot_curves(df, classes, path, label_map, suptitle=None, highlight_n=None):
+    """Test AUC against N per class (one panel each), mean and 95% CI band per model, zero-shot as open markers;
+    highlight_n: a dashed line at that N (the headline N of the final multi-label dataset; unused here)."""
     with plt.rc_context(CURVE_STYLE):
         n_classes = len(classes)
         n_cols = 3 if n_classes > 6 else 2
@@ -221,14 +222,20 @@ def plot_curves(df, classes, path, label_map, suptitle=None):
             ax.set_axisbelow(True)
             ax.set_ylim(0.2, 1.02)
             ax.set_xlim(zs_x - 0.5, log2(sizes[-1]) + 0.4)
-            ax.set_xticks([zs_x, *map(log2, sizes)], ["0", *map(str, sizes)])
+            # the highlighted N sits close to its neighbours on the log axis: it is named on its dashed line instead
+            ax.set_xticks([zs_x, *map(log2, sizes)], ["0", *("" if n == highlight_n else str(n) for n in sizes)])
             ax.axvline(zs_x + ZS_GAP / 2, color=AXIS, linewidth=1, zorder=0)  # separates zero-shot from the curve
             ax.axhline(y=0.5, color=INK_MUTED, linestyle=":", linewidth=1, zorder=0)
+            if highlight_n:
+                ax.axvline(log2(highlight_n), color=INK_MUTED, linestyle="--", linewidth=1, zorder=0)
+                ax.text(log2(highlight_n) - 0.08, 0.22, f"N = {highlight_n}", rotation=90, ha="right", va="bottom",
+                        fontsize=7, color=INK_MUTED)
             ax.spines["top"].set_visible(False)
             ax.spines["right"].set_visible(False)
 
         fig.supxlabel("Training size (clips per class, log scale); shaded = 95% CI over 10 random draws; "
-                      "open markers = zero-shot", fontweight="medium", fontsize=12, y=0.0)
+                      "open markers = zero-shot" + (f"; dashed = N = {highlight_n}" if highlight_n else ""),
+                      fontweight="medium", fontsize=12, y=0.0)
         fig.supylabel("Test ROC-AUC", fontweight="medium", fontsize=12, x=0.02)
         order = [m for m in MODELS if m in handles]
         fig.legend([handles[m] for m in order], [MODELS[m][0] for m in order], loc="upper center",

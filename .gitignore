@@ -12,6 +12,16 @@ old/
 # Audio clips (Zenodo); the manifests next to them are tracked
 data/clips/
 data/windows/*/
-data
+data/*
+# Final multi-label dataset: the tables are tracked (see data/final/README.md), the audio is not
+!data/final/
+data/final/clips/
+data/final/windows/
+# Source recordings copied in temporarily for scripts/make_window_clips.py
+/audio/
 # Model files and embeddings: rebuilt on demand, safe to delete
 cache/
+
+next_steps.rtf
+# Working notes: decisions, plans and conversation logs (local only)
+notes/

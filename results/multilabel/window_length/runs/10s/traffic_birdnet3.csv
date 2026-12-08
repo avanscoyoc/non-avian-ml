@@ -1,0 +1,11 @@
+class,model,n_epochs,batch_size,test_size_per_class,low_sample,training_size,random_seed,test_auc
+traffic,birdnet3,20,32,50,False,60,1,0.5780000000000001
+traffic,birdnet3,20,32,50,False,60,2,0.6292
+traffic,birdnet3,20,32,50,False,60,3,0.5868
+traffic,birdnet3,20,32,50,False,60,4,0.6536000000000001
+traffic,birdnet3,20,32,50,False,60,5,0.5824
+traffic,birdnet3,20,32,50,False,60,6,0.63
+traffic,birdnet3,20,32,50,False,60,7,0.6224
+traffic,birdnet3,20,32,50,False,60,8,0.6676
+traffic,birdnet3,20,32,50,False,60,9,0.5976
+traffic,birdnet3,20,32,50,False,60,10,0.6512

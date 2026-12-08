@@ -1,0 +1,14 @@
+# Multi-label review of the old noise clips: data/annotation/review_old_noise.csv, from scripts/review_playlists.py.
+# Answers save to the output file as you go (both review playlists share it).
+project_name: Review old noise clips
+config: annotator_config/config/review.yaml
+data:
+  source_type: path
+  value: data/annotation/review_old_noise.csv
+  index_column: id
+audio:
+  source_type: column
+  value: path
+output:
+  path: data/annotation/review_labels.csv
+  index_column: id

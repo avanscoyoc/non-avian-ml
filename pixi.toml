@@ -38,6 +38,9 @@ linear-probe = { cmd = "python -m experiments.linear_probe", depends-on = ["chec
 cross-detection = { cmd = "python -m experiments.cross_detection", depends-on = ["check-splits"] }
 multiclass = { cmd = "python -m experiments.multiclass", depends-on = ["check-splits"] }
 window-length = { cmd = "python -m experiments.window_length", depends-on = ["check-splits"] }
+# Final multi-label dataset (data/final/, scripts/build_final_dataset.py): not part of `experiments` or `figures`
+multilabel = "python -m experiments.multilabel"
+multilabel-extra = "python -m experiments.multilabel_extra"  # the paper's other experiments on it (run multilabel first)
 experiments = { cmd = """python -m experiments.saturation && python -m experiments.linear_probe \
   && python -m experiments.cross_detection && python -m experiments.multiclass \
   && python -m experiments.window_length""", depends-on = ["check-splits"] }

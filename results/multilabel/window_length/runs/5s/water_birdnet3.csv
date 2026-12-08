@@ -1,0 +1,11 @@
+class,model,n_epochs,batch_size,test_size_per_class,low_sample,training_size,random_seed,test_auc
+water,birdnet3,20,32,46,False,60,1,0.6819470699432892
+water,birdnet3,20,32,46,False,60,2,0.6332703213610587
+water,birdnet3,20,32,46,False,60,3,0.6696597353497166
+water,birdnet3,20,32,46,False,60,4,0.7022684310018904
+water,birdnet3,20,32,46,False,60,5,0.5770321361058601
+water,birdnet3,20,32,46,False,60,6,0.6455576559546313
+water,birdnet3,20,32,46,False,60,7,0.6564272211720227
+water,birdnet3,20,32,46,False,60,8,0.6852551984877127
+water,birdnet3,20,32,46,False,60,9,0.7235349716446124
+water,birdnet3,20,32,46,False,60,10,0.6441398865784499

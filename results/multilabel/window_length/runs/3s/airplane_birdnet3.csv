@@ -1,0 +1,11 @@
+class,model,n_epochs,batch_size,test_size_per_class,low_sample,training_size,random_seed,test_auc
+airplane,birdnet3,20,32,50,False,60,1,0.7704000000000001
+airplane,birdnet3,20,32,50,False,60,2,0.7892
+airplane,birdnet3,20,32,50,False,60,3,0.772
+airplane,birdnet3,20,32,50,False,60,4,0.7676000000000001
+airplane,birdnet3,20,32,50,False,60,5,0.7908000000000001
+airplane,birdnet3,20,32,50,False,60,6,0.6728
+airplane,birdnet3,20,32,50,False,60,7,0.7432
+airplane,birdnet3,20,32,50,False,60,8,0.7716
+airplane,birdnet3,20,32,50,False,60,9,0.7636
+airplane,birdnet3,20,32,50,False,60,10,0.7571999999999999

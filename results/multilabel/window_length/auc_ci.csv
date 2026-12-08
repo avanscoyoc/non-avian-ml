@@ -1,0 +1,37 @@
+name,kind,window,n,test_n,auc,lo,hi
+device_static,class,3s,60,47,0.6993,0.5802,0.8069
+generator,class,3s,60,48,0.6552,0.5293,0.7808
+traffic,class,3s,60,50,0.6135,0.523,0.713
+engine,class,3s,60,49,0.7487,0.6521,0.8405
+power_tools,class,3s,60,50,0.934,0.886,0.969
+human_vocal,class,3s,60,49,0.8231,0.7401,0.8939
+airplane,class,3s,60,50,0.7598,0.6729,0.8346
+gun,class,3s,19,19,0.7127,0.5353,0.8654
+wind,class,3s,60,48,0.9056,0.8483,0.9558
+water,class,3s,60,46,0.7098,0.6157,0.8013
+continuous,group,3s,60,7,0.7274,0.6909,0.7628
+short or intermittent,group,3s,60,2,0.8786,0.8302,0.921
+device_static,class,5s,60,47,0.7308,0.6189,0.8207
+generator,class,5s,60,48,0.6609,0.5157,0.7872
+traffic,class,5s,60,50,0.6232,0.5315,0.7074
+engine,class,5s,60,49,0.6817,0.5792,0.7937
+power_tools,class,5s,60,50,0.9518,0.9105,0.9827
+human_vocal,class,5s,60,49,0.821,0.7415,0.8998
+airplane,class,5s,60,50,0.7494,0.6646,0.8222
+gun,class,5s,19,19,0.6947,0.5074,0.8572
+wind,class,5s,60,48,0.8642,0.7888,0.9285
+water,class,5s,60,46,0.6619,0.5653,0.7618
+continuous,group,5s,60,7,0.7103,0.6721,0.7474
+short or intermittent,group,5s,60,2,0.8864,0.8423,0.9272
+device_static,class,10s,60,47,0.7007,0.5711,0.8035
+generator,class,10s,60,48,0.6329,0.4959,0.7596
+traffic,class,10s,60,50,0.6199,0.5242,0.7148
+engine,class,10s,60,49,0.7608,0.6711,0.853
+power_tools,class,10s,60,50,0.9429,0.9047,0.9745
+human_vocal,class,10s,60,49,0.7868,0.674,0.8792
+airplane,class,10s,60,50,0.7582,0.6684,0.8335
+gun,class,10s,19,19,0.7114,0.5214,0.8755
+wind,class,10s,60,48,0.8743,0.8075,0.9377
+water,class,10s,60,46,0.6655,0.5695,0.775
+continuous,group,10s,60,7,0.716,0.6759,0.7502
+short or intermittent,group,10s,60,2,0.8649,0.8065,0.9126

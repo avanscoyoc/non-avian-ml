@@ -15,6 +15,11 @@ audio/ (source_audio_path in metadata.csv is relative to it):
     python3 <repo>/scripts/make_window_clips.py --csv <repo>/data/metadata.csv --out <repo>/data/windows --list-only
     python3 <repo>/scripts/make_window_clips.py --csv <repo>/data/metadata.csv --out <repo>/data/windows
 
+For the final dataset (data/final/, experiments/multilabel_extra.py), only its old clips, with the overlap check
+among them only (clips it no longer has can't block one), written next to the API clips' windows:
+    python3 <repo>/scripts/make_window_clips.py --csv <repo>/data/metadata.csv --only <repo>/data/final/clips.csv \
+        --out <repo>/data/final/windows
+
 --list-only writes just the two CSVs. Outputs (3s/, 5s/, 10s/, manifest.csv,
 feasibility_all_clips.csv) go in --out. Nothing existing is overwritten: ffmpeg
 runs with -n (skip if the file already exists), so re-runs fill gaps only.
@@ -58,9 +63,15 @@ def main():
     ap.add_argument("--out", default=".", help="where 3s/ 5s/ 10s/ and the CSVs go")
     ap.add_argument("--list-only", action="store_true",
                     help="only write the feasibility + manifest CSVs")
+    ap.add_argument("--only", help="a CSV with a clip_id column: only these clips (the overlap check runs "
+                                   "among them only)")
     args = ap.parse_args()
 
     rows = list(csv.DictReader(open(args.csv, newline="")))
+    if args.only:
+        keep = {os.path.splitext(r["clip_id"])[0] for r in csv.DictReader(open(args.only, newline=""))}
+        rows = [r for r in rows if os.path.splitext(r["filename"])[0] in keep]
+        print(f"--only: {len(rows)} clips of {args.csv} are in {args.only}", file=sys.stderr)
     os.makedirs(args.out, exist_ok=True)
     feas, manifest = [], []
 

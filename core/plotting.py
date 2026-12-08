@@ -15,13 +15,17 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
+# Model colours: the hue families of the project palette's muted row (rose, steel blue, sand, slate, olive, mauve),
+# lightness varied so that every pair stays apart for colour-blind readers too (dataviz validate_palette.js, all
+# pairs, light mode: CVD Delta E >= 10.2, normal vision >= 17.1; two slots are under 3:1 against white, so every
+# figure also gives each model its own marker and a legend).
 MODELS = {  # plotting order -> (legend name, colour, marker)
-    "birdnet": ("BirdNET 2.4", "#4c72b0", "o"),
-    "birdnet3": ("BirdNET 3.0", "#8172b3", "s"),
-    "perch": ("Perch v8", "#c44e52", "^"),
-    "perch2": ("Perch 2.0", "#dd8452", "D"),
-    "cnn14": ("CNN14 (AudioSet)", "#55a868", "v"),
-    "resnet": ("ResNet-18 (ImageNet)", "#937860", "P"),
+    "birdnet": ("BirdNET 2.4", "#953C43", "o"),
+    "birdnet3": ("BirdNET 3.0", "#3FB3DF", "s"),
+    "perch": ("Perch v8", "#D19846", "^"),
+    "perch2": ("Perch 2.0", "#315CA0", "D"),
+    "cnn14": ("CNN14 (AudioSet)", "#7C7902", "v"),
+    "resnet": ("ResNet-18 (ImageNet)", "#C36C94", "P"),
 }
 
 # Chart chrome (light surface)
@@ -90,19 +94,21 @@ def fraction(v: float) -> str:
 
 
 def draw_matrix(ax, values: np.ndarray, fontsize: float, diagonal_lw: float):
-    """Square matrix of proportions (viridis, 0-1): two-decimal cell labels, hatched cells where there is no data
-    (NaN) and the diagonal outlined. The caller sets ticks and labels. Returns the image for a colour bar."""
-    n = len(values)
+    """Matrix of proportions (viridis, 0-1): two-decimal cell labels, hatched cells where there is no data (NaN)
+    and the diagonal outlined. Usually square; extra rows below (e.g. clips of no class) get no diagonal cell.
+    The caller sets ticks and labels. Returns the image for a colour bar."""
+    n_rows, n_cols = values.shape
     im = ax.imshow(values, cmap="viridis", vmin=0, vmax=1)
-    for i in range(n):
-        for j in range(n):
+    for i in range(n_rows):
+        for j in range(n_cols):
             if np.isnan(values[i, j]):
                 ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=NO_DATA, edgecolor="#b8bec8",
                                        hatch="///", lw=0))
                 continue
             ax.text(j, i, fraction(values[i, j]), ha="center", va="center", fontsize=fontsize,
                     color="#111111" if values[i, j] > 0.55 else "white")
-        ax.add_patch(Rectangle((i - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=DIAGONAL_EDGE, lw=diagonal_lw))
+        if i < n_cols:
+            ax.add_patch(Rectangle((i - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=DIAGONAL_EDGE, lw=diagonal_lw))
     ax.tick_params(length=0)
     for spine in ax.spines.values():
         spine.set_visible(True)

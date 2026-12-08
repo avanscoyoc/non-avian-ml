@@ -1,0 +1,11 @@
+class,model,n_epochs,batch_size,test_size_per_class,low_sample,training_size,random_seed,test_auc
+gun,birdnet3,20,32,19,True,19,1,0.7285318559556787
+gun,birdnet3,20,32,19,True,19,2,0.6869806094182825
+gun,birdnet3,20,32,19,True,19,3,0.667590027700831
+gun,birdnet3,20,32,19,True,19,4,0.6842105263157895
+gun,birdnet3,20,32,19,True,19,5,0.6842105263157894
+gun,birdnet3,20,32,19,True,19,6,0.6786703601108034
+gun,birdnet3,20,32,19,True,19,7,0.7202216066481993
+gun,birdnet3,20,32,19,True,19,8,0.7202216066481996
+gun,birdnet3,20,32,19,True,19,9,0.6620498614958449
+gun,birdnet3,20,32,19,True,19,10,0.7146814404432134

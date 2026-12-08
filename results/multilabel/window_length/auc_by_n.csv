@@ -1,0 +1,31 @@
+model,class,training_size,n_epochs,batch_size,test_size_per_class,low_sample,test_auc_mean,test_auc_std,test_auc_ci_95,test_auc_n,window,group
+birdnet3,device_static,60,20,32,47,False,0.6993,0.0136,0.0084,10,3s,continuous
+birdnet3,generator,60,20,32,48,False,0.6552,0.0168,0.0104,10,3s,continuous
+birdnet3,traffic,60,20,32,50,False,0.6135,0.0453,0.0281,10,3s,continuous
+birdnet3,engine,60,20,32,49,False,0.7487,0.0173,0.0107,10,3s,continuous
+birdnet3,power_tools,60,20,32,50,False,0.934,0.0163,0.0101,10,3s,short or intermittent
+birdnet3,human_vocal,60,20,32,49,False,0.8231,0.0259,0.0161,10,3s,short or intermittent
+birdnet3,airplane,60,20,32,50,False,0.7598,0.0336,0.0208,10,3s,continuous
+birdnet3,gun,19,20,32,19,True,0.7127,0.0227,0.0141,10,3s,short or intermittent
+birdnet3,wind,60,20,32,48,False,0.9056,0.0122,0.0076,10,3s,continuous
+birdnet3,water,60,20,32,46,False,0.7098,0.0324,0.0201,10,3s,continuous
+birdnet3,device_static,60,20,32,47,False,0.7308,0.0255,0.0158,10,5s,continuous
+birdnet3,generator,60,20,32,48,False,0.6609,0.0264,0.0164,10,5s,continuous
+birdnet3,traffic,60,20,32,50,False,0.6232,0.0299,0.0185,10,5s,continuous
+birdnet3,engine,60,20,32,49,False,0.6817,0.0148,0.0092,10,5s,continuous
+birdnet3,power_tools,60,20,32,50,False,0.9518,0.0126,0.0078,10,5s,short or intermittent
+birdnet3,human_vocal,60,20,32,49,False,0.821,0.0309,0.0192,10,5s,short or intermittent
+birdnet3,airplane,60,20,32,50,False,0.7494,0.0254,0.0157,10,5s,continuous
+birdnet3,gun,19,20,32,19,True,0.6947,0.024,0.0149,10,5s,short or intermittent
+birdnet3,wind,60,20,32,48,False,0.8642,0.0187,0.0116,10,5s,continuous
+birdnet3,water,60,20,32,46,False,0.6619,0.0409,0.0254,10,5s,continuous
+birdnet3,device_static,60,20,32,47,False,0.7007,0.0247,0.0153,10,10s,continuous
+birdnet3,generator,60,20,32,48,False,0.6329,0.0286,0.0177,10,10s,continuous
+birdnet3,traffic,60,20,32,50,False,0.6199,0.0322,0.02,10,10s,continuous
+birdnet3,engine,60,20,32,49,False,0.7608,0.0137,0.0085,10,10s,continuous
+birdnet3,power_tools,60,20,32,50,False,0.9429,0.0188,0.0117,10,10s,short or intermittent
+birdnet3,human_vocal,60,20,32,49,False,0.7868,0.0296,0.0183,10,10s,short or intermittent
+birdnet3,airplane,60,20,32,50,False,0.7582,0.0255,0.0158,10,10s,continuous
+birdnet3,gun,19,20,32,19,True,0.7114,0.0354,0.0219,10,10s,short or intermittent
+birdnet3,wind,60,20,32,48,False,0.8743,0.0156,0.0097,10,10s,continuous
+birdnet3,water,60,20,32,46,False,0.6655,0.0362,0.0224,10,10s,continuous
